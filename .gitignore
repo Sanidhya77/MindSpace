@@ -1,0 +1,35 @@
+# Dependencies & build artifacts
+node_modules/
+.next/
+out/
+dist/
+build/
+.gradle/
+.kotlin/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Local env & secrets
+.env
+.env.local
+.env.*.local
+local.properties
+*.jks
+*.keystore
+
+# Local runtime & demo storage
+.savelater-data/
+*.db
+*.sqlite
+*.log
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
