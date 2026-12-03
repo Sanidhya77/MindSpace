@@ -13,7 +13,7 @@ interface CaptureDao {
 }
 
 class CaptureDatabase(context: Context) :
-    SQLiteOpenHelper(context, "savelater_queue.db", null, 2), CaptureDao {
+    SQLiteOpenHelper(context, "savelater_queue.db", null, 3), CaptureDao {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -26,6 +26,7 @@ class CaptureDatabase(context: Context) :
                 source_url TEXT NOT NULL,
                 raw_text TEXT NOT NULL,
                 user_note TEXT NOT NULL,
+                tags TEXT NOT NULL DEFAULT '',
                 status TEXT NOT NULL,
                 last_error TEXT,
                 account_id TEXT,
@@ -44,6 +45,9 @@ class CaptureDatabase(context: Context) :
             db.execSQL("ALTER TABLE captures ADD COLUMN account_email TEXT")
             db.execSQL("ALTER TABLE captures ADD COLUMN server_url TEXT")
         }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE captures ADD COLUMN tags TEXT NOT NULL DEFAULT ''")
+        }
     }
 
     override fun upsert(capture: LocalCapture) {
@@ -55,6 +59,7 @@ class CaptureDatabase(context: Context) :
             put("source_url", capture.sourceUrl)
             put("raw_text", capture.rawText)
             put("user_note", capture.userNote)
+            put("tags", capture.tags)
             put("status", capture.status.name)
             put("last_error", capture.lastError)
             put("account_id", capture.accountId)
@@ -107,6 +112,7 @@ class CaptureDatabase(context: Context) :
             sourceUrl = c.getString(c.getColumnIndexOrThrow("source_url")),
             rawText = c.getString(c.getColumnIndexOrThrow("raw_text")),
             userNote = c.getString(c.getColumnIndexOrThrow("user_note")),
+            tags = c.getColumnIndex("tags").let { idx -> if (idx >= 0) c.getString(idx) else "" },
             status = CaptureStatus.valueOf(c.getString(c.getColumnIndexOrThrow("status"))),
             lastError = c.getString(c.getColumnIndexOrThrow("last_error")),
             accountId = c.getString(c.getColumnIndexOrThrow("account_id")),

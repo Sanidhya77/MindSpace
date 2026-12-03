@@ -1,6 +1,8 @@
 package com.savelater.android.ui
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -10,7 +12,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,9 +32,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
@@ -56,7 +64,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,6 +77,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.savelater.android.SaveLaterApp
 import com.savelater.android.data.AuthPreferences
 import com.savelater.android.data.CaptureStatus
+import com.savelater.android.data.CaptureType
 import com.savelater.android.data.LocalCapture
 import com.savelater.android.data.normalizeServerUrl
 import com.savelater.android.ui.theme.AmberSurface
@@ -79,6 +91,7 @@ import com.savelater.android.ui.theme.InkSecondary
 import com.savelater.android.ui.theme.MindSpaceDotMark
 import com.savelater.android.ui.theme.SaveLaterTheme
 import com.savelater.android.ui.theme.SignalOrange
+import com.savelater.android.ui.theme.SubtleSurface
 import com.savelater.android.ui.theme.SurfaceWhite
 import com.savelater.android.ui.theme.VermilionSurface
 import kotlinx.coroutines.Dispatchers
@@ -629,6 +642,10 @@ private fun CaptureQueueRow(
     item: LocalCapture,
     onRetry: () -> Unit
 ) {
+    val thumb = remember(item.localFilePath) {
+        item.localFilePath?.let { decodeQueueThumbnail(it, 128, 128) }
+    }
+
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = SurfaceWhite,
@@ -637,69 +654,124 @@ private fun CaptureQueueRow(
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top
             ) {
-                Text(
-                    text = "${item.type.name} · ${item.id.take(8)}",
-                    fontSize = 11.sp,
-                    color = InkSecondary,
-                    fontWeight = FontWeight.SemiBold
-                )
-                val (icon, tint, bg, label) = when (item.status) {
-                    CaptureStatus.SAVED -> Quad(Icons.Default.CheckCircle, EmeraldOk, EmeraldSurface, "Saved")
-                    CaptureStatus.FAILED -> Quad(Icons.Default.ErrorOutline, AmberWarn, AmberSurface, "Failed")
-                    CaptureStatus.QUEUED,
-                    CaptureStatus.UPLOADING -> Quad(Icons.Default.Schedule, SignalOrange, VermilionSurface, "Queued")
-                }
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = bg
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                if (thumb != null) {
+                    Image(
+                        bitmap = thumb.asImageBitmap(),
+                        contentDescription = "Queued screenshot",
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(SubtleSurface),
+                        contentScale = ContentScale.Crop
+                    )
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = CanvasBg,
+                        border = BorderStroke(1.dp, HairlineBorder),
+                        modifier = Modifier.size(48.dp)
                     ) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = tint,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(text = label, fontSize = 11.sp, color = tint, fontWeight = FontWeight.SemiBold)
+                        Box(contentAlignment = Alignment.Center) {
+                            val typeIcon = when (item.type) {
+                                CaptureType.IMAGE -> Icons.Default.Image
+                                CaptureType.LINK -> Icons.Default.Link
+                                CaptureType.TEXT -> Icons.Default.Description
+                            }
+                            Icon(
+                                imageVector = typeIcon,
+                                contentDescription = null,
+                                tint = if (item.type == CaptureType.TEXT) InkPrimary else SignalOrange,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
-            }
 
-            if (item.sourceUrl.isNotBlank()) {
-                Text(
-                    text = item.sourceUrl,
-                    fontSize = 12.sp,
-                    color = SignalOrange,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "${item.type.name} · ${item.id.take(8)}",
+                            fontSize = 11.sp,
+                            color = InkSecondary,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        val (icon, tint, bg, label) = when (item.status) {
+                            CaptureStatus.SAVED -> Quad(Icons.Default.CheckCircle, EmeraldOk, EmeraldSurface, "Saved")
+                            CaptureStatus.FAILED -> Quad(Icons.Default.ErrorOutline, AmberWarn, AmberSurface, "Failed")
+                            CaptureStatus.QUEUED,
+                            CaptureStatus.UPLOADING -> Quad(Icons.Default.Schedule, SignalOrange, VermilionSurface, "Queued")
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = bg
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    tint = tint,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(text = label, fontSize = 11.sp, color = tint, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                    }
+
+                    if (item.sourceUrl.isNotBlank()) {
+                        Text(
+                            text = item.sourceUrl,
+                            fontSize = 12.sp,
+                            color = SignalOrange,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (item.userNote.isNotBlank() || item.rawText.isNotBlank()) {
+                        Text(
+                            text = item.userNote.ifBlank { item.rawText },
+                            fontSize = 13.sp,
+                            color = InkPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (item.tags.isNotBlank()) {
+                        Text(
+                            text = item.tags.split(",").mapNotNull { t ->
+                                t.trim().takeIf { it.isNotEmpty() }?.let { "#$it" }
+                            }.joinToString(" "),
+                            fontSize = 11.sp,
+                            color = InkSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Text(
+                        text = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+                            .format(Date(item.createdAtMs)),
+                        fontSize = 11.sp,
+                        color = InkSecondary
+                    )
+                }
             }
-            if (item.userNote.isNotBlank() || item.rawText.isNotBlank()) {
-                Text(
-                    text = item.userNote.ifBlank { item.rawText },
-                    fontSize = 13.sp,
-                    color = InkPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Text(
-                text = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
-                    .format(Date(item.createdAtMs)),
-                fontSize = 11.sp,
-                color = InkSecondary
-            )
 
             if (!item.lastError.isNullOrBlank() && item.status != CaptureStatus.SAVED) {
                 Text(
@@ -730,6 +802,25 @@ private fun CaptureQueueRow(
             }
         }
     }
+}
+
+private fun decodeQueueThumbnail(path: String, reqWidth: Int, reqHeight: Int): Bitmap? {
+    val file = java.io.File(path)
+    if (!file.exists()) return null
+    val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(path, opts)
+    var inSampleSize = 1
+    if (opts.outHeight > reqHeight || opts.outWidth > reqWidth) {
+        val halfH = opts.outHeight / 2
+        val halfW = opts.outWidth / 2
+        while (halfH / inSampleSize >= reqHeight && halfW / inSampleSize >= reqWidth) {
+            inSampleSize *= 2
+        }
+    }
+    return BitmapFactory.decodeFile(
+        path,
+        BitmapFactory.Options().apply { this.inSampleSize = inSampleSize }
+    )
 }
 
 private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)

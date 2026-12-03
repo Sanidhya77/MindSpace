@@ -28,6 +28,7 @@ data class LocalCapture(
     val sourceUrl: String,
     val rawText: String,
     val userNote: String,
+    val tags: String = "",
     val status: CaptureStatus,
     val lastError: String?,
     val accountId: String? = null,

@@ -180,6 +180,7 @@ class CaptureRepository(
         payload: ParsedSharePayload,
         note: String,
         sourceUrl: String,
+        tags: String = "",
         nowMs: Long = System.currentTimeMillis()
     ): LocalCapture {
         val binding = auth.activeBinding()
@@ -192,6 +193,7 @@ class CaptureRepository(
                 sourceUrl = sourceUrl.trim(),
                 rawText = payload.rawText,
                 userNote = note.trim(),
+                tags = tags.trim(),
                 status = CaptureStatus.QUEUED,
                 lastError = if (binding == null) "Saved locally (not paired yet)" else null,
                 accountId = binding?.userId,

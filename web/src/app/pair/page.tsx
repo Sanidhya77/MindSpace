@@ -96,12 +96,12 @@ export default function PairPage() {
   if (loadError) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
-        <div className="space-y-3 rounded-2xl border border-[#D9D4CA] bg-white p-6">
-          <p className="text-sm font-semibold text-[#B23F27]">{loadError}</p>
+        <div className="space-y-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+          <p className="text-sm font-semibold text-[var(--status-err-fg)]">{loadError}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex min-h-11 items-center rounded-xl bg-[#141416] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex min-h-11 items-center rounded-xl bg-[var(--ink-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-surface)]"
           >
             Retry
           </button>
@@ -113,13 +113,13 @@ export default function PairPage() {
   if (!session) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
-        <div className="space-y-4 rounded-2xl border border-[#D9D4CA] bg-white p-6">
+        <div className="space-y-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
           <div className="flex items-center gap-2.5">
             <MindSpaceMark size={28} />
-            <div className="h-4 w-40 rounded bg-[#EAE6DE]" />
+            <div className="h-4 w-40 rounded bg-[var(--bg-subtle)]" />
           </div>
-          <div className="h-10 w-full rounded-xl bg-[#EAE6DE]" />
-          <div className="h-11 w-full rounded-xl bg-[#EAE6DE]" />
+          <div className="h-10 w-full rounded-xl bg-[var(--bg-subtle)]" />
+          <div className="h-11 w-full rounded-xl bg-[var(--bg-subtle)]" />
         </div>
       </main>
     );
@@ -127,27 +127,27 @@ export default function PairPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10">
-      <div className="space-y-5 rounded-2xl border border-[#D9D4CA] bg-white p-6 sm:p-7">
+      <div className="space-y-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-7">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <MindSpaceMark size={28} />
             <div>
-              <h1 className="text-base font-bold text-[#141416]">
+              <h1 className="text-base font-bold text-[var(--ink-primary)]">
                 Pair MindSpace Android
               </h1>
-              <p className="font-mono-tech text-[11px] text-[#52525A]">
+              <p className="font-mono-tech text-[11px] text-[var(--ink-secondary)]">
                 {session.config.storageMode === "demo"
                   ? "Demo storage · Saved on this computer"
                   : "Google Drive + Sheet"}
               </p>
             </div>
           </div>
-          <Smartphone className="h-4 w-4 text-[#C84B31]" aria-hidden="true" />
+          <Smartphone className="h-4 w-4 text-[var(--accent-vermilion)]" aria-hidden="true" />
         </div>
 
         {!session.authenticated ? (
           <div className="space-y-4">
-            <p className="text-xs leading-relaxed text-[#52525A]">
+            <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
               Choose the account your Android phone should send captures to.
               Google OAuth secrets remain strictly on this server.
             </p>
@@ -158,7 +158,7 @@ export default function PairPage() {
                     ? window.location.pathname + window.location.search
                     : "/pair"
                 )}`}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#141416] px-4 py-3 text-xs font-semibold text-white hover:bg-[#27272A]"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--ink-primary)] px-4 py-3 text-xs font-semibold text-[var(--bg-surface)] hover:opacity-90"
               >
                 Sign in with Google
               </a>
@@ -170,12 +170,12 @@ export default function PairPage() {
                     type="button"
                     onClick={() => handleDemoSignIn(acc.id)}
                     disabled={busy}
-                    className="flex min-h-12 w-full flex-col items-start justify-center rounded-xl border border-[#D9D4CA] bg-[#F4F2ED]/60 px-4 py-2.5 text-left transition-colors hover:border-[#C84B31] hover:bg-white disabled:opacity-60"
+                    className="flex min-h-12 w-full flex-col items-start justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-4 py-2.5 text-left transition-colors hover:border-[var(--accent-vermilion)] hover:bg-[var(--bg-surface)] disabled:opacity-60"
                   >
-                    <span className="text-xs font-semibold text-[#141416]">
+                    <span className="text-xs font-semibold text-[var(--ink-primary)]">
                       Continue as {acc.name}
                     </span>
-                    <span className="font-mono-tech text-[11px] text-[#52525A]">
+                    <span className="font-mono-tech text-[11px] text-[var(--ink-secondary)]">
                       {acc.email}
                     </span>
                   </button>
@@ -184,42 +184,42 @@ export default function PairPage() {
             )}
           </div>
         ) : code ? (
-          <div className="space-y-3 rounded-2xl border border-[#D1E7D8] bg-[#EDF7F1] p-4">
-            <div className="flex items-center gap-2 text-[#166534]">
+          <div className="space-y-3 rounded-2xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] p-4">
+            <div className="flex items-center gap-2 text-[var(--status-ok-fg)]">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span className="text-xs font-semibold">
                 Approved for {session.user?.email}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#141416]">
+            <p className="text-xs leading-relaxed text-[var(--ink-primary)]">
               Returning you to MindSpace on Android. If your browser stays here,
               enter this code in the app:
             </p>
-            <p className="font-mono-tech text-lg font-bold tracking-widest text-[#141416]">
+            <p className="font-mono-tech text-lg font-bold tracking-widest text-[var(--ink-primary)]">
               {code}
             </p>
-            <p className="wrap-anywhere font-mono-tech text-[11px] text-[#52525A]">
+            <p className="wrap-anywhere font-mono-tech text-[11px] text-[var(--ink-secondary)]">
               Backend URL: {serverUrl}
             </p>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="space-y-1 rounded-xl border border-[#D9D4CA] bg-[#F4F2ED]/70 p-3.5">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52525A]">
+            <div className="space-y-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-3.5">
+              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
                 Signed in account
               </p>
-              <p className="wrap-anywhere text-sm font-semibold text-[#141416]">
+              <p className="wrap-anywhere text-sm font-semibold text-[var(--ink-primary)]">
                 {session.user?.email}
               </p>
-              <p className="text-xs text-[#52525A]">
-                Device: <strong className="text-[#141416]">{deviceName}</strong>
+              <p className="text-xs text-[var(--ink-secondary)]">
+                Device: <strong className="text-[var(--ink-primary)]">{deviceName}</strong>
               </p>
             </div>
             <button
               type="button"
               onClick={handleApprove}
               disabled={busy}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#C84B31] px-4 py-3 text-xs font-semibold text-white hover:bg-[#B23F27] disabled:opacity-60"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-vermilion)] px-4 py-3 text-xs font-semibold text-white hover:bg-[var(--accent-vermilion-hover)] disabled:opacity-60"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               Approve &amp; return to MindSpace
@@ -228,7 +228,7 @@ export default function PairPage() {
         )}
 
         {error && (
-          <p role="alert" className="text-xs font-medium text-[#B23F27]">
+          <p role="alert" className="text-xs font-medium text-[var(--status-err-fg)]">
             {error}
           </p>
         )}

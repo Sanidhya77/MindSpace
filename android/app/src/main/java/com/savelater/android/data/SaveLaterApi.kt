@@ -106,6 +106,7 @@ class SaveLaterApi : CaptureUploader {
                     .addFormDataPart("sourceUrl", capture.sourceUrl)
                     .addFormDataPart("rawText", capture.rawText)
                     .addFormDataPart("userNote", capture.userNote)
+                    .addFormDataPart("tags", capture.tags)
                     .addFormDataPart("sourceApp", "android-share")
                     .addFormDataPart(
                         "captureTime",
@@ -126,6 +127,7 @@ class SaveLaterApi : CaptureUploader {
                     put("sourceUrl", capture.sourceUrl)
                     put("rawText", capture.rawText)
                     put("userNote", capture.userNote)
+                    put("tags", capture.tags)
                     put("sourceApp", "android-share")
                     put("captureTime", Instant.ofEpochMilli(capture.createdAtMs).toString())
                 }

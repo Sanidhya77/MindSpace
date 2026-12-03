@@ -13,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-dvh antialiased selection:bg-[#C84B31]/15 selection:text-[#141416]">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-dvh antialiased selection:bg-[#C84B31]/20 selection:text-[var(--ink-primary)]">
         {children}
       </body>
     </html>

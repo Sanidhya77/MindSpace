@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg-canvas: #f4f2ed;
   --bg-surface: #ffffff;
   --bg-subtle: #eae6de;
@@ -9,6 +10,74 @@
   --ink-secondary: #52525a;
   --accent-vermilion: #c84b31;
   --accent-vermilion-hover: #b23f27;
+  --accent-soft-bg: #faf0ed;
+  --accent-soft-border: #efc4b8;
+  --status-ok-fg: #166534;
+  --status-ok-bg: #edf7f1;
+  --status-ok-border: #d1e7d8;
+  --status-warn-fg: #854d0e;
+  --status-warn-bg: #fef7e6;
+  --status-warn-border: #ead7a4;
+  --status-err-fg: #991b1b;
+  --status-err-bg: #fef2f2;
+  --status-err-border: #fecaca;
+  --mark-bg: #faf0ed;
+  --mark-fg: #9c341f;
+  --backdrop-scrim: rgba(20, 20, 22, 0.45);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #141416;
+  --bg-surface: #1c1c20;
+  --bg-subtle: #26262b;
+  --border-hairline: #34343b;
+  --ink-primary: #f4f2ed;
+  --ink-secondary: #a1a1aa;
+  --accent-vermilion: #d95d43;
+  --accent-vermilion-hover: #e47057;
+  --accent-soft-bg: #2c1c19;
+  --accent-soft-border: #6b3326;
+  --status-ok-fg: #86efac;
+  --status-ok-bg: #14281d;
+  --status-ok-border: #234733;
+  --status-warn-fg: #fcd34d;
+  --status-warn-bg: #292010;
+  --status-warn-border: #4d3b1b;
+  --status-err-fg: #fca5a5;
+  --status-err-bg: #2c1517;
+  --status-err-border: #5c262a;
+  --mark-bg: #3b231e;
+  --mark-fg: #f39b87;
+  --backdrop-scrim: rgba(0, 0, 0, 0.68);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-canvas: #141416;
+    --bg-surface: #1c1c20;
+    --bg-subtle: #26262b;
+    --border-hairline: #34343b;
+    --ink-primary: #f4f2ed;
+    --ink-secondary: #a1a1aa;
+    --accent-vermilion: #d95d43;
+    --accent-vermilion-hover: #e47057;
+    --accent-soft-bg: #2c1c19;
+    --accent-soft-border: #6b3326;
+    --status-ok-fg: #86efac;
+    --status-ok-bg: #14281d;
+    --status-ok-border: #234733;
+    --status-warn-fg: #fcd34d;
+    --status-warn-bg: #292010;
+    --status-warn-border: #4d3b1b;
+    --status-err-fg: #fca5a5;
+    --status-err-bg: #2c1517;
+    --status-err-border: #5c262a;
+    --mark-bg: #3b231e;
+    --mark-fg: #f39b87;
+    --backdrop-scrim: rgba(0, 0, 0, 0.68);
+  }
 }
 
 html,

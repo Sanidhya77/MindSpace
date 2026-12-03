@@ -93,7 +93,7 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#141416]/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--backdrop-scrim)] p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pair-modal-title"
@@ -101,12 +101,12 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-[#D9D4CA] bg-[#F4F2ED] shadow-xl"
+        className="w-full max-w-lg rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-xl"
       >
-        <div className="flex items-center justify-between rounded-t-2xl border-b border-[#D9D4CA] bg-white px-5 py-4">
+        <div className="flex items-center justify-between rounded-t-2xl border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4">
           <div className="flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-[#C84B31]" aria-hidden="true" />
-            <h2 id="pair-modal-title" className="text-sm font-semibold text-[#141416]">
+            <Smartphone className="h-4 w-4 text-[var(--accent-vermilion)]" aria-hidden="true" />
+            <h2 id="pair-modal-title" className="text-sm font-semibold text-[var(--ink-primary)]">
               Connect Android phone
             </h2>
           </div>
@@ -114,29 +114,29 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close pairing dialog"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#52525A] hover:bg-[#EAE6DE] hover:text-[#141416]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="space-y-4 p-5">
-          <p className="text-xs leading-relaxed text-[#52525A]">
+          <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
             Your phone receives only a revocable MindSpace device token tied to
             this account. Google OAuth secrets and refresh tokens stay strictly
             on this server.
           </p>
 
-          <div className="space-y-3 rounded-2xl border border-[#D9D4CA] bg-white p-4">
+          <div className="space-y-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#141416]">
+              <span className="text-xs font-semibold text-[var(--ink-primary)]">
                 One-time pairing code
               </span>
               <button
                 type="button"
                 onClick={handleGenerateCode}
                 disabled={loading}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[#C84B31] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#B23F27] disabled:opacity-60"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent-vermilion)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-vermilion-hover)] disabled:opacity-60"
               >
                 {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
                 {code ? "Regenerate code" : "Generate pairing code"}
@@ -144,35 +144,35 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
             </div>
 
             {errorMsg && (
-              <p role="alert" className="text-xs font-medium text-[#B23F27]">
+              <p role="alert" className="text-xs font-medium text-[var(--status-err-fg)]">
                 {errorMsg}
               </p>
             )}
 
             {code && (
-              <div className="space-y-2 rounded-xl border border-[#D9D4CA] bg-[#F4F2ED]/70 p-3.5">
+              <div className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 p-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tech text-xl font-bold tracking-widest text-[#141416]">
+                  <span className="font-mono-tech text-xl font-bold tracking-widest text-[var(--ink-primary)]">
                     {code}
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#D9D4CA] bg-white px-3 py-1.5 text-xs font-semibold text-[#141416] hover:bg-[#EAE6DE]"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
                   >
                     {copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#166534]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[var(--status-ok-fg)]" aria-hidden="true" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-[#52525A]" aria-hidden="true" />
+                      <Copy className="h-3.5 w-3.5 text-[var(--ink-secondary)]" aria-hidden="true" />
                     )}
                     {copied ? "Copied" : "Copy"}
                   </button>
                 </div>
-                <p className="wrap-anywhere font-mono-tech text-[11px] text-[#52525A]">
+                <p className="wrap-anywhere font-mono-tech text-[11px] text-[var(--ink-secondary)]">
                   Backend URL: {serverUrl}
                 </p>
                 {expiresAt && (
-                  <p className="text-[11px] text-[#52525A]">
+                  <p className="text-[11px] text-[var(--ink-secondary)]">
                     Expires at {new Date(expiresAt).toLocaleTimeString()} · Or tap
                     &ldquo;Sign in via Browser&rdquo; in the Android app.
                   </p>
@@ -182,11 +182,11 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-mono-tech text-[11px] uppercase tracking-wider text-[#52525A]">
+            <h3 className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
               Paired devices ({devices.length})
             </h3>
             {devices.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#D9D4CA] bg-white/70 p-3.5 text-xs text-[#52525A]">
+              <p className="rounded-xl border border-dashed border-[var(--border-hairline)] bg-[var(--bg-surface)]/70 p-3.5 text-xs text-[var(--ink-secondary)]">
                 No Android devices paired to this account yet.
               </p>
             ) : (
@@ -194,13 +194,13 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
                 {devices.map((d) => (
                   <div
                     key={d.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#D9D4CA] bg-white px-3.5 py-2.5"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-[#141416]">
+                      <p className="truncate text-xs font-semibold text-[var(--ink-primary)]">
                         {d.deviceName}
                       </p>
-                      <p className="font-mono-tech text-[11px] text-[#52525A]">
+                      <p className="font-mono-tech text-[11px] text-[var(--ink-secondary)]">
                         Paired {new Date(d.createdAt).toLocaleDateString()}
                         {d.lastUsedAt
                           ? ` · Last sync ${new Date(d.lastUsedAt).toLocaleTimeString()}`
@@ -210,7 +210,7 @@ export function PairAndroidModal({ open, onClose }: PairAndroidModalProps) {
                     <button
                       type="button"
                       onClick={() => handleRevoke(d.id)}
-                      className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[#B23F27] hover:bg-[#FAF0ED]"
+                      className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-vermilion)] hover:bg-[var(--accent-soft-bg)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Revoke

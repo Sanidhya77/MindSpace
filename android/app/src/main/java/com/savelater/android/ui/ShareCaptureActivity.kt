@@ -15,6 +15,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -40,6 +42,8 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,7 +63,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -101,9 +107,9 @@ class ShareCaptureActivity : ComponentActivity() {
                     onOpenPairing = {
                         startActivity(Intent(this, MainActivity::class.java))
                     },
-                    onSave = { note, url ->
+                    onSave = { note, url, tags ->
                         if (payload == null) return@ShareCaptureSheet null
-                        app.repository.enqueueCapture(payload, note, url)
+                        app.repository.enqueueCapture(payload, note, url, tags)
                     },
                     onShowToast = { msg ->
                         Toast.makeText(applicationContext, msg, Toast.LENGTH_SHORT).show()
@@ -115,21 +121,26 @@ class ShareCaptureActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ShareCaptureSheet(
     payload: ParsedSharePayload?,
     accountEmail: String?,
     isPaired: Boolean,
     onOpenPairing: () -> Unit,
-    onSave: (note: String, url: String) -> LocalCapture?,
+    onSave: (note: String, url: String, tags: String) -> LocalCapture?,
     onShowToast: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
     var note by remember { mutableStateOf(payload?.suggestedNote.orEmpty()) }
     var sourceUrl by remember { mutableStateOf(payload?.sourceUrl.orEmpty()) }
+    var selectedTags by remember { mutableStateOf(setOf<String>()) }
     var showUrlField by remember { mutableStateOf(payload?.sourceUrl?.isNotBlank() == true) }
     var queued by remember { mutableStateOf(false) }
+
+    val quickTags = remember { listOf("travel", "work", "read", "inspiration", "recipe") }
 
     val previewBitmap = remember(payload?.localFilePath) {
         payload?.localFilePath?.let { decodeSampledBitmap(it, 720, 480) }
@@ -328,6 +339,41 @@ private fun ShareCaptureSheet(
                         shape = RoundedCornerShape(12.dp)
                     )
 
+                    // 1-tap quick tag chips
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        quickTags.forEach { tag ->
+                            val isSelected = selectedTags.contains(tag)
+                            FilterChip(
+                                selected = isSelected,
+                                enabled = !queued,
+                                onClick = {
+                                    selectedTags = if (isSelected) {
+                                        selectedTags - tag
+                                    } else {
+                                        selectedTags + tag
+                                    }
+                                },
+                                label = { Text("#$tag", fontSize = 12.sp) },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = Color(0xFFFAF0ED),
+                                    selectedLabelColor = SignalOrange,
+                                    containerColor = SurfaceWhite,
+                                    labelColor = InkSecondary
+                                ),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = !queued,
+                                    selected = isSelected,
+                                    borderColor = HairlineBorder,
+                                    selectedBorderColor = SignalOrange
+                                )
+                            )
+                        }
+                    }
+
                     // 3. Secondary optional source link (auto-shown if URL detected, else 1-tap toggle)
                     if (showUrlField) {
                         OutlinedTextField(
@@ -392,7 +438,12 @@ private fun ShareCaptureSheet(
                             }
                             Button(
                                 onClick = {
-                                    val savedLocal = onSave(note, sourceUrl) ?: return@Button
+                                    val savedLocal = onSave(
+                                        note,
+                                        sourceUrl,
+                                        selectedTags.joinToString(",")
+                                    ) ?: return@Button
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     queued = true
                                     val feedback = if (savedLocal.accountId != null) {
                                         "Queued in MindSpace"

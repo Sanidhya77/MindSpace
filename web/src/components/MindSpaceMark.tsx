@@ -25,21 +25,21 @@ export function MindSpaceMark({ size = 28, className = "" }: MindSpaceMarkProps)
         width="27"
         height="27"
         rx="7.5"
-        fill="#FFFFFF"
-        stroke="#D9D4CA"
+        fill="var(--bg-surface)"
+        stroke="var(--border-hairline)"
       />
       {/* Top row */}
-      <circle cx="8" cy="8" r="2" fill="#141416" />
-      <circle cx="14" cy="8" r="2" fill="#141416" />
-      <circle cx="20" cy="8" r="2" fill="#C84B31" />
+      <circle cx="8" cy="8" r="2" fill="var(--ink-primary)" />
+      <circle cx="14" cy="8" r="2" fill="var(--ink-primary)" />
+      <circle cx="20" cy="8" r="2" fill="var(--accent-vermilion)" />
       {/* Middle row */}
-      <circle cx="8" cy="14" r="2" fill="#141416" />
-      <circle cx="14" cy="14" r="2" fill="#52525A" />
-      <circle cx="20" cy="14" r="2" fill="#C84B31" />
+      <circle cx="8" cy="14" r="2" fill="var(--ink-primary)" />
+      <circle cx="14" cy="14" r="2" fill="var(--ink-secondary)" />
+      <circle cx="20" cy="14" r="2" fill="var(--accent-vermilion)" />
       {/* Bottom row */}
-      <circle cx="8" cy="20" r="2" fill="#141416" />
-      <circle cx="14" cy="20" r="2" fill="#141416" />
-      <circle cx="20" cy="20" r="2" fill="#52525A" />
+      <circle cx="8" cy="20" r="2" fill="var(--ink-primary)" />
+      <circle cx="14" cy="20" r="2" fill="var(--ink-primary)" />
+      <circle cx="20" cy="20" r="2" fill="var(--ink-secondary)" />
     </svg>
   );
 }
