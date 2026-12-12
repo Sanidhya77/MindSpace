@@ -1,7 +1,7 @@
 # MindSpace
 
 Quickly save screenshots, images, links, and text from Android (including the Samsung screenshot toolbar and Instagram Sharesheet) and find them later on your Windows laptop.
-and this is similar to nothing phone.
+and this is similar to nothing phone and also Bbk electronics oppo, oneplus phones
 MindSpace combines two workflows:
 - **Fast capture** (OnePlus File Dock-inspired): tap Share, choose **MindSpace**, add an optional note, tap **Save to MindSpace**, and return immediately while uploads finish in the background.
 - **Findable inbox** (Nothing Essential Space-inspired): search by title, note, source URL, tags, and optional Gemini-extracted visible screenshot text, backed by your own **Google Drive** (`MindSpace/` folder) and **Google Sheet** (`MindSpace Index`).
